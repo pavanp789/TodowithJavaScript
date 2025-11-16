@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+</head>
+<body>
+    <h1>TO Do list</h1>
+    <input type="text" id="inp" placeholder="Enter task">
+    <button id="btn">Add Task</button>
+
+    <ul id="ll"></ul>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    let inp = document.getElementById('inp');   
+    let btn = document.getElementById('btn');
+    let list = document.getElementById('ll');
+
+    btn.addEventListener('click', function () {
+
+        let task = inp.value.trim();
+
+        if (task !== "") {
+
+            let newList = document.createElement('li');
+
+            newList.innerHTML = `
+                <input type="checkbox" class="check">
+                <span class="som">${task}</span>
+                <button class="dela">delete</button>
+            `;
+
+            list.appendChild(newList);  
+
+          
+            let delBtn = newList.querySelector('.dela');
+            delBtn.addEventListener('click', function () {
+                newList.remove();
+            });
+
+          
+            let checkbox = newList.querySelector('.check');
+            checkbox.addEventListener('click', function () {
+                newList.classList.toggle('completed');
+            });
+
+         
+            inp.value = "";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
+</html>
